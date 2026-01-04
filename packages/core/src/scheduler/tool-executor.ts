@@ -269,9 +269,9 @@ export class ToolExecutor {
     };
 
     const startTime = 'startTime' in call ? call.startTime : undefined;
-    // Ensure we have invocation
-    if (!('invocation' in call)) {
-      throw new Error('Successful tool call missing invocation');
+    // Ensure we have tool and invocation
+    if (!('tool' in call) || !('invocation' in call)) {
+      throw new Error('Successful tool call missing tool or invocation');
     }
 
     return {
